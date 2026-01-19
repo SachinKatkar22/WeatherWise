@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherWise</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container" id="bg-container">
+        <div class="overlay"></div>
+        
+        <header>
+            <div class="search-bar">
+                <i data-lucide="search"></i>
+                <input type="text" id="city-input" placeholder="Search for a city...">
+                <button id="search-btn">Search</button>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <section class="main-card glass">
+                <div class="main-info">
+                    <h1 id="city">New Delhi</h1>
+                    <p id="date">Monday, 19 January</p>
+                    <div class="temp-container">
+                        <span id="temp">24</span>°
+                    </div>
+                    <p id="description">Partly Cloudy</p>
+                </div>
+                <div class="weather-visual">
+                    <img src="" id="weather-icon" alt="weather-icon">
+                </div>
+            </section>
+
+            <section class="stats-grid">
+                <div class="stat-box glass">
+                    <i data-lucide="droplets"></i>
+                    <div>
+                        <p>Humidity</p>
+                        <h3 id="humidity">60%</h3>
+                    </div>
+                </div>
+                <div class="stat-box glass">
+                    <i data-lucide="wind"></i>
+                    <div>
+                        <p>Wind Speed</p>
+                        <h3 id="wind">12 km/h</h3>
+                    </div>
+                </div>
+                <div class="stat-box glass">
+                    <i data-lucide="eye"></i>
+                    <div>
+                        <p>Visibility</p>
+                        <h3 id="visibility">10 km</h3>
+                    </div>
+                </div>
+                <div class="stat-box glass">
+                    <i data-lucide="thermometer"></i>
+                    <div>
+                        <p>Feels Like</p>
+                        <h3 id="feels-like">26°C</h3>
+                    </div>
+                </div>
+            </section>
+
+            <section class="forecast glass">
+                <h3>5-Day Forecast</h3>
+                <div class="forecast-list" id="forecast-container">
+                    </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

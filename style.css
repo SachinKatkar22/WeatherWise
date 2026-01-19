@@ -1,0 +1,179 @@
+
+ :root {
+    --glass: rgba(255, 255, 255, 0.12);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --accent: #38bdf8; /* Sky Blue accent */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+body {
+    background: #0f172a; /* Deep slate base */
+    color: var(--text-primary);
+    overflow: hidden; /* Prevents scrollbars on the main dashboard */
+}
+
+/* 1. Main Background Container */
+.app-container {
+    height: 100vh;
+    width: 100vw;
+    background-size: cover;
+    background-position: center;
+    transition: background 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Dark overlay for text readability */
+.overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at top right, rgba(0,0,0,0.2), rgba(0,0,0,0.6));
+    z-index: 1;
+}
+
+header, main {
+    position: relative;
+    z-index: 2;
+}
+
+/* 2. Professional Search Bar */
+.search-bar {
+    max-width: 600px;  /**/
+    margin: 0 auto;
+    display: flex;
+    gap: 0.75rem;
+    background: rgb(242, 240, 240);
+    backdrop-filter: blur(10px);
+    padding: 0.6rem 1.2rem;
+    border-radius: 100px;
+    border: 1px solid var(--glass-border);
+    transition: transform 0.3s ease;
+}
+
+.search-bar:focus-within {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+}
+
+.search-bar input {
+    background: transparent;
+    border: none;
+    color: black;
+    width: 100%;
+    font-size: 1rem;
+    outline: none;
+}
+
+.search-bar button {
+    background: var(--accent);
+    border: none;
+    color: #000;
+    font-weight: bold;
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+/* 3. Dashboard Layout */
+.dashboard {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr; /* Main card vs Secondary stats */
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 1rem auto;
+    width: 100%;
+}
+
+/* 4. Glassmorphism Card Style */
+.glass {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 32px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Main Weather Display */
+.main-card {
+    padding: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.main-info h1 { font-size: 3.5rem; font-weight: 800; letter-spacing: -1px; }
+.temp-container { font-size: 8rem; font-weight: 800; line-height: 1; margin: 1rem 0; color: var(--accent); }
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.stat-box {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.stat-box:hover { transform: translateY(-5px); background: rgba(255,255,255,0.2); }
+.stat-box p { font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
+.stat-box h3 { font-size: 1.4rem; margin-top: 0.5rem; }
+
+/* 5. Forecast List (Horizontal) */
+.forecast {
+    grid-column: span 2;
+    padding: 1rem;
+}
+
+.forecast-list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+
+}
+
+.forecast-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.forecast-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--accent);
+    transform: scale(1.05);
+}
+
+
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dashboard > * {
+    animation: fadeIn 0.8s ease backwards;
+}
